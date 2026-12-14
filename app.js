@@ -16,7 +16,6 @@ if (NOPIN) root.classList.add('no-pin');
 LOWQ.addEventListener('change', () => location.reload());
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
-const ARTIFACT = 'https://claude.ai/artifact/UsDbV8Sm6T3xw7w4N95bsF';
 
 /* ---------- dados da marca ---------- */
 const C = { dk: '#034600', mint: '#9CFFAC', blue: '#0B23FF', coral: '#FE3466', paper: '#F0EFEA', white: '#FFFFFF', black: '#000000' };
@@ -251,7 +250,7 @@ function closeMenu(fast) {
 }
 menuBtn.addEventListener('click', () => menuOpen ? closeMenu() : openMenu());
 $('#menuClose').addEventListener('click', () => closeMenu());
-const linkFor = id => (framed ? ARTIFACT : location.href.split('#')[0]) + '#' + id;
+const linkFor = id => (framed ? '' : location.href.split('#')[0]) + '#' + id; /* sem URL de claude.ai no site */
 $('#copyLink').addEventListener('click', e => copy(linkFor((curCh || chapters[0]).id), 'Link do capítulo copiado.', e.currentTarget));
 const mb = $('#motionBtn'); mb.setAttribute('aria-pressed', RM); mb.textContent = RM ? 'Menos movimento: ligado' : 'Menos movimento';
 mb.addEventListener('click', () => { store.set('rm', 0); try { localStorage.setItem('milano-rm', RM ? '0' : '1'); } catch (e) {} location.reload(); });

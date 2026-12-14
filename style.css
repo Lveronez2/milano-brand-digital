@@ -761,3 +761,16 @@ html:has(.chip:hover,.btn:hover,.help-q:hover,.check:hover,.todo label:hover,.dl
 }
 /* o ponto branco do cursor sai de todos os tamanhos */
 .cursor{display:none!important}
+
+/* v3.6 celular (até 768 px): nenhuma prévia é fixada; cada prévia vai para o fluxo normal, antes dos controles, em largura total */
+@media(max-width:768px){
+  .tool-stage,.st-stage,.g-stage,.placa-stage,.lab-stage,.ico-big{position:static!important;top:auto!important;height:auto!important;max-height:none;box-shadow:none;margin-inline:0;padding-inline:0;z-index:auto}
+  .tool-stage canvas,.st-stage canvas,.g-stage canvas,.placa-stage canvas,.lab-art{width:100%!important;height:auto!important;max-height:none!important;max-width:100%}
+  .tool-ctrl{position:relative;z-index:1;background:var(--bg);padding-top:20px}
+  .tool-ctrl>*{max-width:100%}
+  .tool-help{max-width:none}
+}
+@media(max-width:768px){
+  .lab-scr{margin-top:0!important}
+  .c-scr{margin-top:0!important;position:relative}
+}
